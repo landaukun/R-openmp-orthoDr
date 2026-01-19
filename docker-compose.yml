@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  orthodr:
+    build: .
+    container_name: orthodr-openmp
+    working_dir: /project
+    volumes:
+      - ./:/project
+    environment:
+      # Control OpenMP threads inside the container
+      - OMP_NUM_THREADS=4
+    command: ["Rscript", "orthoDr_openmp_example.R"]
